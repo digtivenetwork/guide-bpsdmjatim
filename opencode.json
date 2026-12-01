@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "opencode": {
+      "settings": {
+        "timeout": 600000,
+        "setCacheKey": false
+      }
+    }
+  },
+  "model": "opencode/kimi-k2.7-code",
+  "agents": {
+    "title": { "model": "opencode/minimax-m3" }
+  },
+  "instructions": [
+    "docs/08-ai/architecture.md",
+    "docs/08-ai/theme-development.md",
+    "docs/08-ai/plugin-development.md"
+  ],
+  "permissions": [
+    { "action": "read",      "resource": "*", "effect": "allow" },
+    { "action": "edit",      "resource": "*", "effect": "ask" },
+    { "action": "grep",      "resource": "*", "effect": "allow" },
+    { "action": "glob",      "resource": "*", "effect": "allow" },
+    { "action": "shell",     "resource": "*", "effect": "ask" },
+    { "action": "skill",     "resource": "*", "effect": "allow" },
+    { "action": "webfetch",  "resource": "*", "effect": "allow" },
+    { "action": "websearch",  "resource": "*", "effect": "allow" },
+    { "action": "question",  "resource": "*", "effect": "allow" }
+  ],
+  "watcher": {
+    "ignore": ["node_modules/**", "cypress/**", ".git/**", ".system/vendor/**"]
+  },
+  "mcp": {}
+}

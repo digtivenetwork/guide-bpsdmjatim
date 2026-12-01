@@ -1,0 +1,325 @@
+{% set language = ebookdata.language ? ebookdata.language : settings.langattr %}
+<!DOCTYPE html>
+<html lang="{{ language | default('en-gb') }}">
+	<head>
+		<meta charset="UTF-8">
+
+		<title>{{ebookdata.title}}</title>
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<meta name="description" content="{{ metatabs.meta.description }}" />
+		<meta name="author" content="{{ metatabs.meta.author }}" />
+		<meta name="generator" content="Typemill" />
+
+		<link rel="stylesheet" href="{{ base_url }}/plugins/ebooks/booklayouts/report/layout-digital.css" />
+		<link rel="stylesheet" href="{{ base_url }}/plugins/ebooks/booklayouts/report/layout.css" />
+	
+		<style>
+			:root {
+			  --primary-cover-bg-color: {{ ebookdata.primarycolor ? ebookdata.primarycolor : 'cadetblue' }};
+			  --secondary-cover-bg-color: {{ ebookdata.secondarycolor ? ebookdata.secondarycolor : 'cadetblue' }};
+			  --primary-cover-ft-color: {{ ebookdata.primaryfontcolor ? ebookdata.primaryfontcolor : 'white' }};
+			  --secondary-cover-ft-color: {{ ebookdata.secondaryfontcolor ? ebookdata.secondaryfontcolor : 'white' }};
+			  --body-font: {{ ebookdata.fontbody ? ebookdata.fontbody : 'Open Sans' }};
+			  --body-color: {{ ebookdata.fontbodycolor ? ebookdata.fontbodycolor : '#333' }};
+			  --headline-font: {{ ebookdata.fontheadline ? ebookdata.fontheadline : 'Open Sans' }};
+			  --headline-color: {{ ebookdata.fontheadlinecolor ? ebookdata.fontheadlinecolor : 'cadetblue' }};
+			  --link-color: {{ ebookdata.linkcolor ? ebookdata.linkcolor : 'cadetblue' }};
+			  --contrast-color: {{ ebookdata.contrastcolor ? ebookdata.contrastcolor : 'cadetblue' }};
+			  --font-size: {{ ebookdata.fontsize ? ebookdata.fontsize : '16' }}px;
+			  --text-align: {{ ebookdata.textalign ? ebookdata.textalign : 'justify' }};
+			  --hyphens: {{ ebookdata.hyphens ? ebookdata.hyphens : 'auto' }};
+			}
+		</style>
+
+		<style>
+
+			/* Option 1: full background-like cover image */
+			{% if ebookdata.coverimagefit %}
+
+				.coverimage {
+				  flex: 1; /* let it expand inside cover */
+				  display: flex;
+				}
+				.coverimage img {
+				  width: 100%;
+				  height: 100%;
+				  object-fit: cover; /* fill area without distortion */
+				}
+
+			{% endif %}
+
+			/* Option 2: custom width, centered */
+			{% if ebookdata.coverimagewidth %}
+
+				.coverimage {
+				  flex: 1; /* take vertical space */
+				  display: flex;
+				  justify-content: center;
+				  align-items: center;
+				}
+				.coverimage img {
+				  width: {{ ebookdata.coverimagewidth }};
+				  height: auto; /* keep aspect ratio */
+				}
+
+			{% endif %}
+
+			{% if ebookdata.hideemptypages %}
+			
+				/* remove empty pages */
+				.imprint,
+				.tableofcontents, 
+				.bookcontent, 
+				.chapter, 
+				.subchapter, 
+				.bookcontent h1, 
+				.blurb {
+				    break-before: page; /* page, right, left, recto, verso */
+				}
+
+			{% else %}
+
+				/* add page breaks */
+				.imprint,
+				.tableofcontents, 
+				.bookcontent, 
+				.chapter, 
+				.subchapter, 
+				.bookcontent h1, 
+				.blurb {
+				    break-before: right; /* page, left, recto, verso */
+				}
+			
+			{% endif %}
+
+
+			/* pagination */
+
+			{% if ebookdata.totalpages %}
+				@page {
+				    @bottom-right {
+				        content: counter(page) " / " counter(pages);
+				        font-size: 0.7em;
+				        font-weight: bold;
+				        text-align: right;
+				    }
+				}
+
+			{% else %}
+
+				@page {
+				    @bottom-right {
+				        content: counter(page);
+				        font-size: 0.7em;
+				        font-weight: bold;
+				        text-align: right;
+				    }
+				}
+
+			{% endif %}
+
+			/* running footer with title */
+			
+			{% if ebookdata.footertitle %}
+
+				/* no headline couter in the running footer */
+				{% if ebookdata.toccounter %}
+					h1 .headlineContent {
+					  string-set: title content(text);
+					}
+				{% else %}
+					h1{
+					  string-set: title content(text);
+					}
+				{% endif %}
+
+			{% endif %}
+
+			/* toc indentation */
+
+			{% if ebookdata.toccounter and ebookdata.tocindent %}
+				.toc-element-level-1 .headlineCounterToC{
+					min-width: 18px;
+				}
+				#toc .toc-element-level-2{
+					margin-left: 23px;
+				}
+				.toc-element-level-2 .headlineCounterToC{
+					min-width: 26px;
+				}
+				#toc .toc-element-level-3{
+					margin-left: 54px;
+				}
+				.toc-element-level-3 .headlineCounterToC{
+					min-width: 34px;
+				}
+				#toc .toc-element-level-4{
+					margin-left: 64px;
+				}
+				.toc-element-level-4 .headlineCounterToC{
+					min-width: 42px;
+				}
+				#toc .toc-element-level-5{
+					margin-left: 74px;
+				}
+				.toc-element-level-5 .headlineCounterToC{
+					min-width: 42px;
+				}
+				#toc .toc-element-level-6{
+					margin-left: 84px;
+				}
+				.toc-element-level-6 .headlineCounterToC{
+					min-width: 42px;
+				}
+			{% elseif ebookdata.tocindent %}
+				#toc .toc-element-level-2{
+					margin-left: 16px;
+				}
+				#toc .toc-element-level-3{
+					margin-left: 32px;
+				}
+				#toc .toc-element-level-4{
+					margin-left: 48px;
+				}
+				#toc .toc-element-level-5{
+					margin-left: 64px;
+				}
+				#toc .toc-element-level-6{
+					margin-left: 80px;
+				}
+			{% endif %}
+
+		</style>
+
+		{{ assets.renderCSS() }}
+
+	</head>
+	<body id="ebook" data-ebookdata="{{ ebookdata|json_encode|e('html_attr') }}">
+
+		<div class="cover">
+			<div class="cover-top{% if ebookdata.logoleft %} logo-left{% else %} logo-right{% endif %}">
+				{% if ebookdata.logo != '' %}
+					<img class="logo" src="{{ base_url }}/{{ ebookdata.logo }}">				
+				{% endif %}
+			</div>
+			<div class="cover-title">
+				<h1 class="cover-headline">{{ ebookdata.title }}</h1>
+				<h2 class="cover-subtitle">{{ ebookdata.subtitle }}</h2>
+				{% if ebookdata.coverimage %}
+					<div class="coverimage">
+						<img src="{{ base_url }}/{{ ebookdata.coverimage }} ">
+					</div>
+				{% endif %}
+			</div>
+			<div class="cover-bottom">
+				{% if ebookdata.coverlefttext %}
+					<div class="bottomcorner">{{ markdown(ebookdata.coverlefttext) }}</div>
+				{% endif %}
+				{% if ebookdata.coverrighttext %}
+					<div class="bottomcorner cornerright">{{ markdown(ebookdata.coverrighttext) }}</div>
+				{% endif %}
+			</div>
+		</div>
+
+		{% if ebookdata.imprint %}
+			<div class="imprint">
+				<div class="imprint-bottom">
+
+					{{ markdown(ebookdata.imprint) }}
+
+				</div>
+			</div>
+		{% endif %}
+				
+		{% if ebookdata.toc and toc %}
+			<div id="toc" class="tableofcontents">
+				<h1>{{ ebookdata.toctitle }}</h1>
+				<ul id="list-toc-generated">
+					{% for tocitem in toc %}
+						{% if tocitem.level <= ebookdata.toclevel %}
+							<li class="toc-element toc-element-level-{{ tocitem.level }}">
+								<a href="#{{ tocitem.id }}">{{ tocitem.text }}</a>
+							</li>
+						{% endif %}
+					{% endfor %}
+				</ul>
+			</div>
+		{% endif %}
+
+		<div class="bookcontent">
+
+			{% if ebookdata.preface %}
+				<div class="preface">
+				
+					{{ markdown(ebookdata.preface) }}
+				
+				</div>
+			{% endif %}
+
+			{% for chapter in book %}
+
+				{% if chapter.level == 1 %}
+					
+					<section class="chapter">
+						{{ chapter.content }}
+					</section>
+
+				{% else %}
+						
+					{{ chapter.content }}
+
+				{% endif %}
+
+			{% endfor %}
+
+			{% if ebookdata.afterword %}
+				<div class="afterword">
+				
+					{{ markdown(ebookdata.afterword) }}
+				
+				</div>
+			{% endif %}
+
+		</div>
+
+		{% if ebookdata.blurb %}
+
+			<div class="blurb">
+				<div class="cover-top{% if ebookdata.logoleft %} logo-left{% else %} logo-right{% endif %}">
+					{% if ebookdata.logo != '' %}
+						<img class="logo" src="{{ base_url }}/{{ ebookdata.logo }}">				
+					{% endif %}
+				</div>
+				<div class="blurb-title">
+					{{ markdown(ebookdata.blurb) }}
+				</div>
+				<div class="blurb-bottom"></div>
+			</div>
+		
+		{% endif %}
+
+		<script>
+			let ebookconfig = document.querySelector('#ebook');
+			ebookdata = JSON.parse(ebookconfig.dataset.ebookdata);
+		</script>
+
+		{% block javascripts %}
+
+			{{ assets.renderJS() }}
+		
+		{% endblock %}
+
+		<script src="{{ base_url }}/plugins/ebooks/public/paged.polyfill.js"></script>
+
+		<script src="{{ base_url }}/plugins/ebooks/public/imagefix.js"></script>
+
+		{% if ebookdata.hyphens != 'none' %}
+			<script src="{{ base_url }}/plugins/ebooks/public/hyphenfix.js"></script>
+		{% endif %}
+		
+		<script src="{{ base_url }}/plugins/ebooks/public/autoscroll.js"></script>
+
+	</body>
+</html>

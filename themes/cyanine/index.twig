@@ -1,0 +1,43 @@
+{% extends '/layout.twig' %}
+
+{# Effective theme configuration: merge theme settings with the cyhome metadata
+   of the homepage. On pages inside a project (e.g. /it/page), use the cyhome
+   metadata of the project homepage (e.g. /it) instead. Empty values are dropped
+   so that cleared fields fall back to the theme defaults. #}
+{% set cyhome = metatabs.cyhome|default({}) %}
+{% if project %}
+	{% set projectshome = getProjectsHome(settings) %}
+	{% set cyhome = projectshome[project].meta.cyhome|default(cyhome)|default({}) %}
+{% endif %}
+{% set theme = settings.themes.cyanine|merge(cyhome|filter((v) => v is not empty)) %}
+{% set meta = metatabs.meta %}
+
+{# A project homepage (e.g. /it or /books) is a landingpage only if the author
+   activated it with the landingpage checkbox in the cyhome tab. The base
+   homepage follows the theme setting; a checked checkbox there forces the
+   landingpage on, too (through the merge above). #}
+{% set projectHome = project and ('/' ~ project == item.urlRelWoF) %}
+
+{% block title %}{{ meta.title }} | {{ settings.title }}{% endblock %}
+
+{% block content %}
+	
+	{% if (home and theme.landingpage) or (projectHome and cyhome.landingpage) %}
+	
+		{% include 'pages/home.twig' %}
+
+	{% elseif theme.blog and (home or (projectHome and cyhome.blogfolder)) %}
+	
+		{% include 'pages/blog.twig' %}
+		
+	{% elseif meta.template == "landingpage" %}
+		
+		{% include 'pages/landingpage.twig' %}
+
+	{% else %}
+		
+		{% include 'pages/page.twig' %}
+	
+	{% endif %}
+	
+{% endblock %}

@@ -1,0 +1,40 @@
+version: '2.28.3'
+title: 'Typemill'
+author: 'Unknown'
+copyright: false
+language: 'en'
+langattr: 'en'
+editor: 'visual'
+storage: '\Typemill\Models\Storage'
+maxfileuploads: 20
+maximageuploads: 10
+formats:
+  - 'markdown'
+  - 'headline'
+  - 'ulist'
+  - 'olist'
+  - 'table'
+  - 'quote'
+  - 'notice'
+  - 'image'
+  - 'video'
+  - 'audio'
+  - 'file'
+  - 'toc'
+  - 'hr'
+  - 'definition'
+  - 'code'
+  - 'shortcode'
+images:
+  live:
+    width: 820
+  thumbs:
+    width: 250
+    height: 150
+authpagebgcolor: '#0d9488'
+authpagetextcolor: '#ffffff'
+authpagerightside: true
+authpagerightbg: '#ffffff'
+authpagerighttextcolor: '#000000'
+authpagerightcontent: ''
+authpagestacked: false

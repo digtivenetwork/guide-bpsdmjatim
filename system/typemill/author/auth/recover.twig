@@ -1,0 +1,70 @@
+{% extends 'layouts/layoutAuth.twig' %}
+
+{% block title %}{{ translate('Password Recovery') }}{% endblock %}
+
+{% block content %}
+
+	<div class="flex flex-col-reverse min-h-screen justify-end {{ authpagestacked ? '' : 'lg:flex-row lg:min-h-0' }}">
+		
+		<div class="flex-1 flex justify-center items-center {{ authpagestacked ? 'w-full' : 'lg:w-1/2 lg:flex-none lg:min-h-screen' }}" style="background-color: {{ authpagebgcolor|default('#0d9488') }}; color: {{ authpagetextcolor|default('#ffffff') }};">
+			<div class="max-w-md content-center">
+			
+				<form method="POST" action="{{ url_for("auth.recover") }}" autocomplete="off">
+				
+					<fieldset class="">
+
+						<div class="my-2 {{ errors.email ? ' errors' : '' }}">
+							<label for="email">{{ translate('Email') }} <abbr title="{{ translate('required') }}">*</abbr></label>
+							<input 
+								id="email"
+								type="text" 
+								name="email" 
+								value="{{ old.email|e }}" 
+								class="form-control block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
+							required>
+							{% if errors.email %}
+								<span class="">{{ errors.email|first }}</span>
+							{% endif %}
+						</div>
+						
+						<div class="personal-mail hidden">
+							<label>Personal Mail</label>
+							<input type="text" name="personal-honey-mail">
+						</div>
+
+						{% if captcha == 'standard' %}
+							
+							{{ captcha(true) }}
+						
+						{% elseif captcha == 'aftererror' %}
+
+							{{ captcha(old) }}
+
+						{% endif %}
+
+						<input 
+							type="submit" 
+							value="{{ translate('Recover password') }}" 
+							style="color: {{ authpagetextcolor|default('#ffffff') }}; border-color: {{ authpagetextcolor|default('#ffffff') }};"
+                       		class="block w-full mt-6 px-3 py-3 border-0 font-medium text-xs leading-tight uppercase border-2 pointer auth-btn cursor-pointer focus:outline-none focus:ring-0 transition duration-100 ease-in-out"
+						/>
+
+						<div class="text-center py-4">
+							<a class="hover:underline" href="{{ url_for("auth.login") }}">{{ translate('go to login') }}</a>
+						</div>
+
+					</fieldset>
+
+				</form>	
+			</div>
+		</div>
+		
+		<div class="p-5 border-b border-white content-center flex justify-center items-center auth-right-side {{ authpagestacked ? 'w-full' : 'lg:w-1/2' }}">
+			<div class="max-w-md content-center {{ authpagestacked ? 'text-center' : '' }}">
+				<h1 class="text-4xl py-5">{{ translate('Forgot your password') }}?</h1>
+				<p>{{ translate('Enter the email of your user-account, click the recover-button and check your mailbox for further instructions.') }}</p>
+			</div>
+		</div>
+	
+	</div>
+{% endblock %}
