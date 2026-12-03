@@ -15,9 +15,12 @@
 	{{ assets.renderMeta() }}
 
 	{% block stylesheets %}
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400..900&display=swap">
 		<link rel="stylesheet" href="{{ base_url }}/themes/legendbos/css/tachyons.min.css?20220527">
 		<link rel="stylesheet" href="{{ base_url }}/themes/legendbos/css/style.css?20220527">
-		<link rel="stylesheet" href="{{ base_url }}/themes/legendbos/css/legendbos.css?v=16">
+		<link rel="stylesheet" href="{{ base_url }}/themes/legendbos/css/legendbos.css?v=21">
 	{% endblock %}
 </head>
 <body class="lb-body{% if home %} lb-home{% endif %}">
@@ -36,7 +39,7 @@
 
 		<div class="lb-sidebar__meta">
 			<span class="lb-sidebar__pill">{% if home %}Pusat Panduan{% elseif in_pengajar %}Panduan Pengajar{% else %}Panduan Peserta{% endif %}</span>
-			<span class="lb-sidebar__edition">Edisi November 2026</span>
+			<span class="lb-sidebar__edition">Update terakhir 3 Desember 2026</span>
 		</div>
 
 		<nav class="lb-guide" aria-label="Struktur Panduan">

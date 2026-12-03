@@ -5,6 +5,10 @@ author: 'BPSDM Provinsi Jawa Timur'
 homepage: 'https://legendbos.bpsdmjatim.web.id'
 license: MIT
 
+csp:
+  - 'https://fonts.googleapis.com'
+  - 'https://fonts.gstatic.com'
+
 settings:
   landingpage: false
   naviDepth: 4
