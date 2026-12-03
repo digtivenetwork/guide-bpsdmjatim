@@ -1,0 +1,58 @@
+{% macro tree(items, depth) %}
+	{% import _self as nav %}
+	<ul class="lb-tree lb-tree--d{{ depth }}">
+		{% for element in items %}
+			{% set children = element.folderContent|default([]) %}
+			{% set count = children|length %}
+			{% set classes = ['lb-tree__item', 'lb-tree__item--' ~ element.elementType, 'lb-tree__item--d' ~ depth] %}
+			{% if children|length > 0 %}{% set classes = classes|merge(['is-group']) %}{% endif %}
+			{% if element.active %}{% set classes = classes|merge(['is-active']) %}{% endif %}
+			{% if element.activeParent %}{% set classes = classes|merge(['is-open']) %}{% endif %}
+			<li class="{{ classes|join(' ') }}">
+				<a class="lb-tree__link" href="{{ element.urlRel }}"{% if element.active %} aria-current="page"{% endif %}>
+					{% if depth == 2 and element.elementType == 'folder' %}
+						<span class="lb-tree__num" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
+					{% endif %}
+					<span class="lb-tree__label">{{ element.name }}</span>
+					{% if element.elementType == 'folder' and count > 0 and depth > 1 %}
+						<span class="lb-tree__count" title="{{ count }} panduan">{{ count }}</span>
+					{% endif %}
+				</a>
+				{% if children|length > 0 and element.contains == 'pages' %}
+					{{ nav.tree(children, depth + 1) }}
+				{% endif %}
+			</li>
+		{% endfor %}
+	</ul>
+{% endmacro %}
+
+{% import _self as nav %}
+{% set current_url = item.urlRelWoF|default('') %}
+{% set in_teacher_guide = current_url starts with '/pengajar' %}
+{% set in_participant_guide = current_url starts with '/peserta' %}
+{% set visible_roots = [] %}
+{% for root in navigation %}
+	{% if (in_teacher_guide and root.urlRel == '/pengajar') or (in_participant_guide and root.urlRel == '/peserta') or (not in_teacher_guide and not in_participant_guide) %}
+		{% set visible_roots = visible_roots|merge([root]) %}
+	{% endif %}
+{% endfor %}
+<nav class="lb-tree-wrap" aria-label="Daftar panduan">
+	{% if home|default(false) %}
+		<ul class="lb-tree lb-tree--d1">
+			<li class="lb-tree__item lb-tree__item--folder lb-tree__item--d1">
+				<a class="lb-tree__link" href="/peserta">
+					<span class="lb-tree__label">Peserta</span>
+					<span class="lb-tree__count" title="5 bagian">5</span>
+				</a>
+			</li>
+			<li class="lb-tree__item lb-tree__item--folder lb-tree__item--d1">
+				<a class="lb-tree__link" href="/pengajar">
+					<span class="lb-tree__label">Pengajar</span>
+					<span class="lb-tree__count" title="7 bagian">7</span>
+				</a>
+			</li>
+		</ul>
+	{% else %}
+		{{ nav.tree(visible_roots|length > 0 ? visible_roots : navigation, 1) }}
+	{% endif %}
+</nav>

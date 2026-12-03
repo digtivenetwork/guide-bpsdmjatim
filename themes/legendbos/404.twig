@@ -1,0 +1,21 @@
+{% extends 'layout.twig' %}
+{% import 'partials/icon.twig' as icons %}
+
+{% set theme = settings.themes.legendbos|default({}) %}
+{% set meta = {'title': 'Halaman tidak ditemukan', 'description': 'Halaman yang Anda cari tidak tersedia atau sudah dipindahkan.', 'heroeyebrow': '404'} %}
+
+{% block title %}Halaman tidak ditemukan · {{ settings.title }}{% endblock %}
+
+{% block content %}
+	<article class="lb-article">
+		<header class="lb-pagehead">
+			<p class="lb-kicker">404</p>
+			<h1>Halaman tidak ditemukan</h1>
+			<p class="lb-deck">Tautan yang Anda buka mungkin sudah lama atau salah ketik. Kembali ke pusat panduan untuk menemukan bagian yang Anda butuhkan.</p>
+		</header>
+		<div class="lb-content">
+			<p>Jika Anda mengikuti tautan dari materi kursus, minta pengajar memperbarui tautannya. Anda juga dapat membuka daftar lengkap panduan peserta atau panduan pengajar.</p>
+			<p><a class="lb-button" href="{{ base_url }}/peserta">Buka panduan peserta {{ icons.lucide('arrow-right', 'lb-button__icon') }}</a> <a class="lb-button" href="{{ base_url }}/pengajar">Buka panduan pengajar {{ icons.lucide('arrow-right', 'lb-button__icon') }}</a></p>
+		</div>
+	</article>
+{% endblock %}

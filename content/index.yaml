@@ -1,19 +1,19 @@
 meta:
-    pageid: c9eb33d2af86b19a
-    navtitle: Beranda
-    title: 'Panduan LegendBos'
-    description: "Panduan untuk Learning Management and Collaborative System (LEGEND BOS) BPSDM JATIM\n"
-    heroimage: ''
-    owner: LegendBos
-    author: 'Legend Bos'
-    modified: '2026-11-28'
-    created: '2024-03-19'
-    time: 17-56-00
-    referencetype: disable
-    hide: false
-    noindex: false
-cyhome:
-    landingpage: false
-    blogfolder: ''
-    introTitle: ''
-    introMarkdown: ''
+  pageid: 2e7e19338e21f3ef
+  navtitle: Beranda
+  title: 'Pusat Panduan LegendBos'
+  description: 'Pilih peran Pelajar atau Pengajar untuk membuka menu panduan LegendBos yang sesuai.'
+  heroeyebrow: 'Pilih peran Anda'
+  owner: admin
+  author: 'BPSDM Provinsi Jawa Timur'
+  modified: '2026-12-01'
+  created: '2026-12-01'
+  time: 04-30-00
+  hide: false
+  noindex: false
+  contains: ''
+  template: ''
+  tags:
+    - Pelajar
+    - Pengajar
+    - 'Edisi November 2026'

@@ -1,10 +1,7 @@
-# LEGEND BOS BPSDM JATIM
+# Pilih panduan sesuai peran Anda
 
-Learning Management and Collaborative System - Platform pembelajaran digital BPSDM untuk mendukung peningkatan kompetensi, pengetahuan, dan profesionalisme melalui pembelajaran yang mudah diakses dan terintegrasi.
+Panduan LegendBos disusun mengikuti menu, formulir, dan aktivitas yang benar-benar ada di LEGEND BOS.
 
-![](media/live/screenshoot-homepage.webp){.center loading="lazy" width="820" height="434"}
+! **Alamat resmi:** `legendbos.bpsdmjatim.web.id` — bukan `.com`. Simpan alamat ini agar tidak masuk ke situs lain.
 
-Menyelenggarakan pelatihan berbasis Corporate University (Corpu) dan SDGs untuk mencetak Aparatur Sipil Negara (ASN) yang kompeten, profesional, berintegritas, serta siap memberikan pelayanan publik terbaik.
-
-**[MULAI PANDUAN](/mulai)**
-
+Butuh bantuan cepat? Buka [Pemecahan masalah](/peserta/hasil-bantuan/pemecahan-masalah) atau [FAQ](/peserta/hasil-bantuan/faq). Untuk masalah akun, hubungi helpdesk BPSDM Jawa Timur di **humas-bpsdm@jatimprov.go.id** atau **031-7412278**.

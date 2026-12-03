@@ -1,0 +1,19 @@
+meta:
+  pageid: "55eee3b2164d158d"
+  navtitle: "Mode edit dan struktur"
+  title: "Mode edit dan struktur"
+  description: "Mengaktifkan mode edit, menata topik, dan menguji kursus sebagai peserta."
+  heroeyebrow: "Menyusun kursus"
+  walkthrough: true
+  owner: admin
+  author: 'BPSDM Provinsi Jawa Timur'
+  modified: "2026-12-02"
+  created: "2026-12-02"
+  time: "05-00-00"
+  hide: false
+  noindex: false
+  contains: ""
+  template: ''
+  tags:
+    - "Panduan pengajar"
+    - "Mode edit"

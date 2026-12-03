@@ -1,0 +1,19 @@
+meta:
+  pageid: "2cf7949f8f36324c"
+  navtitle: "Presensi"
+  title: "Presensi"
+  description: "Membuat sesi kehadiran, mengisi status, dan membaca rekap presensi peserta."
+  heroeyebrow: "Kehadiran"
+  walkthrough: true
+  owner: admin
+  author: 'BPSDM Provinsi Jawa Timur'
+  modified: "2026-12-02"
+  created: "2026-12-02"
+  time: "05-00-00"
+  hide: false
+  noindex: false
+  contains: ""
+  template: ''
+  tags:
+    - "Panduan pengajar"
+    - "Presensi"

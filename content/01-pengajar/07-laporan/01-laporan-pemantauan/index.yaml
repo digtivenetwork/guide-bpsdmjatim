@@ -1,0 +1,19 @@
+meta:
+  pageid: "047b20f75b96d56d"
+  navtitle: "Laporan dan pemantauan"
+  title: "Laporan dan pemantauan"
+  description: "Menggunakan log, partisipasi, penyelesaian, dan laporan nilai untuk memantau kelas."
+  heroeyebrow: "Pemantauan"
+  walkthrough: true
+  owner: admin
+  author: 'BPSDM Provinsi Jawa Timur'
+  modified: "2026-12-02"
+  created: "2026-12-02"
+  time: "05-00-00"
+  hide: false
+  noindex: false
+  contains: ""
+  template: ''
+  tags:
+    - "Panduan pengajar"
+    - "Laporan"

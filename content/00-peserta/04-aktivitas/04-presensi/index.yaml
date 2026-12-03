@@ -1,0 +1,17 @@
+meta:
+  pageid: 96889b91849158ee
+  navtitle: Presensi
+  title: 'Presensi (daftar hadir)'
+  description: 'Mengisi daftar hadir, memilih status kehadiran, dan memeriksa rekap presensi.'
+  heroeyebrow: Kehadiran
+  owner: admin
+  author: 'BPSDM Provinsi Jawa Timur'
+  modified: '2026-12-01'
+  created: '2026-12-01'
+  time: 04-30-00
+  hide: false
+  noindex: false
+  contains: pages
+  template: ''
+  tags:
+    - Kehadiran

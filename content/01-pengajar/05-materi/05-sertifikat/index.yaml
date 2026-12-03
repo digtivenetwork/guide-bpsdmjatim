@@ -1,0 +1,19 @@
+meta:
+  pageid: "42fd57757c74fd31"
+  navtitle: "Sertifikat"
+  title: "Sertifikat"
+  description: "Menambahkan sertifikat kustom, memilih template, dan mengatur syarat penerbitan."
+  heroeyebrow: "Sertifikat"
+  walkthrough: true
+  owner: admin
+  author: 'BPSDM Provinsi Jawa Timur'
+  modified: "2026-12-02"
+  created: "2026-12-02"
+  time: "05-00-00"
+  hide: false
+  noindex: false
+  contains: ""
+  template: ''
+  tags:
+    - "Panduan pengajar"
+    - "Sertifikat"

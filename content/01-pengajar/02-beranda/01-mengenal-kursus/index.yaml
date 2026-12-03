@@ -1,0 +1,19 @@
+meta:
+  pageid: "cd3fe1bd98467874"
+  navtitle: "Mengenal kursus"
+  title: "Mengenal kursus"
+  description: "Memeriksa nama, format, tanggal, pendaftaran, dan bobot nilai sebelum kursus dibuka."
+  heroeyebrow: "Setelan kursus"
+  walkthrough: true
+  owner: admin
+  author: 'BPSDM Provinsi Jawa Timur'
+  modified: "2026-12-02"
+  created: "2026-12-02"
+  time: "05-00-00"
+  hide: false
+  noindex: false
+  contains: ""
+  template: ''
+  tags:
+    - "Panduan pengajar"
+    - "Setelan"

@@ -1,0 +1,154 @@
+{% import 'partials/icon.twig' as icons %}
+{% set in_pengajar = item.urlRelWoF is defined and item.urlRelWoF starts with '/pengajar' %}
+<!DOCTYPE html>
+<html lang="{{ settings.langattr|default('id') }}">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#081a3a">
+	<title>{% block title %}{{ metatabs.meta.title|default(settings.title) }} · {{ settings.title }}{% endblock %}</title>
+	<meta name="description" content="{{ metatabs.meta.description|default('') }}">
+	<meta name="author" content="{{ metatabs.meta.author|default(settings.author) }}">
+	<meta name="generator" content="TYPEMILL">
+	<link rel="canonical" href="{{ base_url }}{{ item.urlRel|default('/') }}">
+
+	{{ assets.renderMeta() }}
+
+	{% block stylesheets %}
+		<link rel="stylesheet" href="{{ base_url }}/themes/legendbos/css/tachyons.min.css?20220527">
+		<link rel="stylesheet" href="{{ base_url }}/themes/legendbos/css/style.css?20220527">
+		<link rel="stylesheet" href="{{ base_url }}/themes/legendbos/css/legendbos.css?v=16">
+	{% endblock %}
+</head>
+<body class="lb-body{% if home %} lb-home{% endif %}">
+
+<a class="lb-skip" href="#lb-main">Lewati ke isi panduan</a>
+
+<div class="lb-shell">
+
+	<aside id="lb-sidebar" class="lb-sidebar" aria-label="Navigasi panduan">
+		<div class="lb-sidebar__head">
+			<a class="lb-brand" href="{{ home_url }}">
+				<img class="lb-brand__logo" src="{{ base_url }}/themes/legendbos/images/legendbos-bpsdm-white.svg" alt="LegendBos BPSDM Jawa Timur — Pusat Panduan" width="2786" height="960">
+			</a>
+			<button type="button" class="lb-drawer-close" data-lb-nav-close aria-label="Tutup menu">{{ icons.lucide('x', 'lb-drawer-close__icon') }}</button>
+		</div>
+
+		<div class="lb-sidebar__meta">
+			<span class="lb-sidebar__pill">{% if home %}Pusat Panduan{% elseif in_pengajar %}Panduan Pengajar{% else %}Panduan Peserta{% endif %}</span>
+			<span class="lb-sidebar__edition">Edisi November 2026</span>
+		</div>
+
+		<nav class="lb-guide" aria-label="Struktur Panduan">
+			<p class="lb-guide__label">Struktur Panduan</p>
+			{% include 'partials/navigation.twig' %}
+		</nav>
+
+		<div class="lb-sidebar__foot">
+			<span class="lb-sidebar__dot" aria-hidden="true"></span>
+			<span>BPSDM Provinsi Jawa Timur</span>
+		</div>
+	</aside>
+
+	<div class="lb-backdrop" data-lb-nav-close aria-hidden="true"></div>
+
+	<div class="lb-main-col">
+		<header class="lb-mobilebar">
+			<button type="button" class="lb-menu-btn" data-lb-nav-open aria-controls="lb-sidebar" aria-expanded="false">
+				{{ icons.lucide('menu', 'lb-menu-btn__icon') }}
+				<span>Struktur Panduan</span>
+			</button>
+			<a class="lb-mobilebar__brand" href="{{ home_url }}">
+				<img class="lb-mobilebar__logo" src="{{ base_url }}/themes/legendbos/images/legendbos-bpsdm-white.svg" alt="LegendBos BPSDM Jawa Timur" width="2786" height="960">
+			</a>
+		</header>
+
+		<main id="lb-main" class="lb-main">
+			{% block content %}{% endblock %}
+		</main>
+
+		<footer class="lb-footer">
+			<p class="lb-footer__brand"><strong>LegendBos</strong> &middot; {% if home %}Pusat Panduan{% elseif in_pengajar %}Pusat Panduan Pengajar{% else %}Pusat Panduan Peserta{% endif %}</p>
+			<p>BPSDM Provinsi Jawa Timur &middot; <a href="https://legendbos.bpsdmjatim.web.id">legendbos.bpsdmjatim.web.id</a></p>
+		</footer>
+	</div>
+
+</div>
+
+<script>
+(function () {
+	"use strict";
+	var body = document.body;
+	var openers = document.querySelectorAll("[data-lb-nav-open]");
+	var closers = document.querySelectorAll("[data-lb-nav-close]");
+	var sidebar = document.getElementById("lb-sidebar");
+
+	function isOpen() {
+		return body.classList.contains("lb-nav-open");
+	}
+
+	function setOpen(open) {
+		body.classList.toggle("lb-nav-open", open);
+		openers.forEach(function (button) {
+			button.setAttribute("aria-expanded", open ? "true" : "false");
+		});
+		if (open && sidebar) {
+			var first = sidebar.querySelector("a, button");
+			if (first) { first.focus({ preventScroll: true }); }
+		}
+	}
+
+	openers.forEach(function (button) {
+		button.addEventListener("click", function () { setOpen(!isOpen()); });
+	});
+
+	closers.forEach(function (button) {
+		button.addEventListener("click", function () { setOpen(false); });
+	});
+
+	document.addEventListener("keydown", function (event) {
+		if (event.key === "Escape" && isOpen()) { setOpen(false); }
+	});
+
+	if (sidebar) {
+		sidebar.querySelectorAll("a").forEach(function (link) {
+			link.addEventListener("click", function () {
+				if (window.matchMedia("(max-width: 1023px)").matches) { setOpen(false); }
+			});
+		});
+	}
+
+	document.querySelectorAll(".lb-content figure img").forEach(function (img) {
+		img.classList.add("lb-zoomable");
+		img.setAttribute("tabindex", "0");
+		img.setAttribute("role", "button");
+		img.setAttribute("title", "Buka gambar ukuran penuh");
+
+		function openImage() {
+			window.open(img.currentSrc || img.src, "_blank", "noopener");
+		}
+
+		img.addEventListener("click", openImage);
+		img.addEventListener("keydown", function (event) {
+			if (event.key === "Enter" || event.key === " ") {
+				event.preventDefault();
+				openImage();
+			}
+		});
+	});
+
+	document.querySelectorAll("article a[href]").forEach(function (link) {
+		try {
+			var target = new URL(link.getAttribute("href"), window.location.href);
+			if (target.hostname !== window.location.hostname) {
+				link.classList.add("lb-external");
+			}
+		} catch (error) {
+			// Leave malformed links unstyled.
+		}
+	});
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+{% extends '/layout.twig' %}
+
+{% set theme = settings.themes.legendbos|default({}) %}
+{% set meta = metatabs.meta|default({}) %}
+
+{% block title %}{{ meta.title|default(title) }} · {{ settings.title }}{% endblock %}
+
+{% block content %}
+	{% if home %}
+		{% include 'pages/rolepicker.twig' %}
+	{% else %}
+		{% include 'pages/page.twig' %}
+	{% endif %}
+{% endblock %}
