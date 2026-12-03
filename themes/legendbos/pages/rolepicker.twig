@@ -1,0 +1,376 @@
+{% import 'partials/icon.twig' as icons %}
+{% set meta = metatabs.meta|default({}) %}
+
+<article class="lb-article lb-rolepicker" data-lb-rolepicker>
+
+	<header class="lb-pagehead lb-pagehead--rolepicker">
+		<nav class="lb-crumbs" aria-label="Breadcrumb">
+			<span class="lb-pill lb-pill--current">Pusat Panduan</span>
+			<span class="lb-pill lb-pill--ghost">Edisi November 2026</span>
+		</nav>
+
+		{% if meta.heroeyebrow %}
+			<p class="lb-kicker">{{ meta.heroeyebrow }}</p>
+		{% else %}
+			<p class="lb-kicker">Pilih peran Anda</p>
+		{% endif %}
+
+		<h1>{{ title }}</h1>
+
+		{% if meta.description %}
+			<p class="lb-deck">{{ meta.description }}</p>
+		{% endif %}
+	</header>
+
+	<section class="lb-roles" aria-label="Pilih peran">
+		<div class="lb-roles__grid" role="tablist" aria-label="Peran pengguna">
+
+			<a class="lb-rolecard is-active" href="#lb-panel-pelajar" id="lb-tab-pelajar" role="tab" aria-selected="true" aria-controls="lb-panel-pelajar" data-lb-role="pelajar">
+				<span class="lb-rolecard__top">
+					<span class="lb-rolecard__icon" aria-hidden="true">
+						{{ icons.lucide('graduation-cap') }}
+					</span>
+					<span class="lb-rolecard__flag">7 panduan</span>
+				</span>
+				<span class="lb-rolecard__eyebrow">Untuk peserta</span>
+				<span class="lb-rolecard__title">Pelajar</span>
+				<span class="lb-rolecard__desc">Dari membuat akun sampai mengunduh sertifikat &mdash; tujuh pintu masuk ke panduan yang sudah tersedia.</span>
+				<span class="lb-rolecard__cta">Buka menu pelajar {{ icons.lucide('arrow-right', 'lb-rolecard__arrow') }}</span>
+			</a>
+
+			<a class="lb-rolecard" href="#lb-panel-pengajar" id="lb-tab-pengajar" role="tab" aria-selected="false" aria-controls="lb-panel-pengajar" data-lb-role="pengajar">
+				<span class="lb-rolecard__top">
+					<span class="lb-rolecard__icon" aria-hidden="true">
+						{{ icons.lucide('presentation') }}
+					</span>
+					<span class="lb-rolecard__flag">7 panduan</span>
+				</span>
+				<span class="lb-rolecard__eyebrow">Untuk pengajar</span>
+				<span class="lb-rolecard__title">Pengajar</span>
+				<span class="lb-rolecard__desc">Dari menyalakan mode edit sampai membaca laporan &mdash; tujuh bagian untuk mengelola kelas.</span>
+				<span class="lb-rolecard__cta">Buka menu pengajar {{ icons.lucide('arrow-right', 'lb-rolecard__arrow') }}</span>
+			</a>
+
+		</div>
+	</section>
+
+	<section class="lb-rolemenu" id="lb-panel-pelajar" role="tabpanel" aria-labelledby="lb-tab-pelajar" data-lb-role-panel="pelajar">
+		<header class="lb-rolemenu__head">
+			<div>
+				<p class="lb-kicker">Menu Pelajar</p>
+				<h2>Mulai dari kebutuhan Anda</h2>
+				<p class="lb-rolemenu__desc">Panduan peserta sudah lengkap. Buka tautan yang paling dekat dengan pekerjaan Anda hari ini.</p>
+			</div>
+			<span class="lb-rolemenu__count">7 tautan</span>
+		</header>
+
+		<ul class="lb-menugrid">
+			<li class="lb-menugrid__item lb-menugrid__item--wide">
+				<a class="lb-menucard lb-menucard--primary" href="/peserta/memulai">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('circle-play') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__eyebrow">Mulai di sini</span>
+						<span class="lb-menucard__title">Memulai</span>
+						<span class="lb-menucard__desc">Siapkan akun, pilih cara masuk, dan pulihkan kata sandi bila perlu.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+
+			<li class="lb-menugrid__item">
+				<a class="lb-menucard" href="/peserta/beranda-profil/beranda-dan-dasbor">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('home') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__title">Beranda dan dasbor</span>
+						<span class="lb-menucard__desc">Kenali dua area utama setelah masuk dan lengkapi profil Anda.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+
+			<li class="lb-menugrid__item">
+				<a class="lb-menucard" href="/peserta/kursus">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('book-open') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__title">Kursus</span>
+						<span class="lb-menucard__desc">Temukan kursus, pahami halaman kursus, dan buka materi yang tersedia.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+
+			<li class="lb-menugrid__item">
+				<a class="lb-menucard" href="/peserta/kursus/membaca-materi">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('file-text') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__title">Membaca materi</span>
+						<span class="lb-menucard__desc">Buka modul, ikuti urutan bahan, dan tandai materi yang sudah selesai.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+
+			<li class="lb-menugrid__item">
+				<a class="lb-menucard" href="/peserta/hasil-bantuan/kalender-notifikasi">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('calendar-days') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__title">Kalender dan notifikasi</span>
+						<span class="lb-menucard__desc">Pantau tenggat, jadwal kelas, dan pemberitahuan penting dari kursus.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+
+			<li class="lb-menugrid__item">
+				<a class="lb-menucard" href="/peserta/hasil-bantuan/sertifikat-badge">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('award') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__title">Sertifikat dan badge</span>
+						<span class="lb-menucard__desc">Unduh sertifikat dan lihat badge setelah pelatihan dinyatakan selesai.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+
+			<li class="lb-menugrid__item">
+				<a class="lb-menucard" href="/peserta/hasil-bantuan">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('life-buoy') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__title">Hasil dan bantuan</span>
+						<span class="lb-menucard__desc">Lihat nilai, atasi masalah umum, dan temukan kontak helpdesk.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+		</ul>
+	</section>
+
+	<section class="lb-rolemenu" id="lb-panel-pengajar" role="tabpanel" aria-labelledby="lb-tab-pengajar" data-lb-role-panel="pengajar" hidden>
+		<header class="lb-rolemenu__head">
+			<div>
+				<p class="lb-kicker">Menu Pengajar</p>
+				<h2>Mulai dari pekerjaan Anda</h2>
+				<p class="lb-rolemenu__desc">Panduan pengajar sudah tersedia. Buka bagian yang paling dekat dengan pekerjaan Anda hari ini.</p>
+			</div>
+			<span class="lb-rolemenu__count">7 tautan</span>
+		</header>
+
+		<ul class="lb-menugrid">
+			<li class="lb-menugrid__item lb-menugrid__item--wide">
+				<a class="lb-menucard lb-menucard--primary" href="/pengajar/memulai">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('circle-play') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__eyebrow">Mulai di sini</span>
+						<span class="lb-menucard__title">Mulai masuk</span>
+						<span class="lb-menucard__desc">Peran akun, cara masuk, profil pengajar, dan pengaturan notifikasi.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+
+			<li class="lb-menugrid__item">
+				<a class="lb-menucard" href="/pengajar/beranda">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('home') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__title">Beranda</span>
+						<span class="lb-menucard__desc">Kenali kursus dan bagian-bagian halaman kursus pengajar.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+
+			<li class="lb-menugrid__item">
+				<a class="lb-menucard" href="/pengajar/kursus">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('book-open') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__title">Kursus</span>
+						<span class="lb-menucard__desc">Nyalakan mode edit, susun topik, dan kelola salinan kursus.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+
+			<li class="lb-menugrid__item">
+				<a class="lb-menucard" href="/pengajar/peserta">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('users') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__title">Peserta</span>
+						<span class="lb-menucard__desc">Daftarkan peserta, atur akses, dan kelola grup kelas.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+
+			<li class="lb-menugrid__item">
+				<a class="lb-menucard" href="/pengajar/materi">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('file-text') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__title">Materi</span>
+						<span class="lb-menucard__desc">Tambah bahan ajar, forum, presensi, sertifikat, dan survei.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+
+			<li class="lb-menugrid__item">
+				<a class="lb-menucard" href="/pengajar/penilaian">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('clipboard-check') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__title">Penilaian</span>
+						<span class="lb-menucard__desc">Buat tugas dan kuis, nilai peserta, dan atur buku nilai.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+
+			<li class="lb-menugrid__item">
+				<a class="lb-menucard" href="/pengajar/laporan">
+					<span class="lb-menucard__icon" aria-hidden="true">
+						{{ icons.lucide('bar-chart-3') }}
+					</span>
+					<span class="lb-menucard__body">
+						<span class="lb-menucard__title">Laporan</span>
+						<span class="lb-menucard__desc">Pantau aktivitas, siapkan kelulusan, dan atasi masalah.</span>
+					</span>
+					{{ icons.lucide('arrow-right', 'lb-menucard__arrow') }}
+				</a>
+			</li>
+		</ul>
+
+		<p class="lb-rolemenu__note">Baru pertama kali? Mulai dari <a href="/pengajar/memulai">Mulai masuk</a>. Panduan peserta tetap tersedia di <a href="/peserta">Panduan Peserta</a>.</p>
+	</section>
+
+	<noscript>
+		<style>
+			.lb-rolepicker .lb-rolemenu[hidden] { display: block !important; }
+			.lb-rolepicker .lb-rolecard { cursor: default; }
+		</style>
+		<p class="lb-rolepicker__noscript">JavaScript nonaktif. Kedua menu ditampilkan di bawah.</p>
+	</noscript>
+
+	{% if content %}
+		<section class="lb-rolepicker__about" aria-label="Tentang pusat panduan">
+			<div class="lb-content">{{ content|raw }}</div>
+		</section>
+	{% endif %}
+
+	<footer class="lb-pagefoot">
+		<span>LegendBos &middot; Pusat Panduan</span>
+		<span>
+			{% if meta.modified %}
+				Diperbarui {{ meta.modified|date('d.m.Y') }}
+			{% else %}
+				Edisi November 2026
+			{% endif %}
+		</span>
+	</footer>
+
+</article>
+
+<script>
+(function () {
+	"use strict";
+
+	var root = document.querySelector("[data-lb-rolepicker]");
+	if (!root) { return; }
+
+	var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-lb-role]"));
+	var panels = Array.prototype.slice.call(root.querySelectorAll("[data-lb-role-panel]"));
+	var roles = tabs.map(function (tab) { return tab.getAttribute("data-lb-role"); });
+	if (!tabs.length || !panels.length) { return; }
+
+	function roleFromHash() {
+		return window.location.hash.replace(/^#(?:lb-panel-)?/, "");
+	}
+
+	function activate(role, updateHash) {
+		if (roles.indexOf(role) === -1) { role = roles[0]; }
+
+		tabs.forEach(function (tab) {
+			var selected = tab.getAttribute("data-lb-role") === role;
+			tab.classList.toggle("is-active", selected);
+			tab.setAttribute("aria-selected", selected ? "true" : "false");
+			tab.setAttribute("tabindex", selected ? "0" : "-1");
+		});
+
+		panels.forEach(function (panel) {
+			panel.hidden = panel.getAttribute("data-lb-role-panel") !== role;
+		});
+
+		if (updateHash && window.history && window.history.replaceState) {
+			window.history.replaceState(null, "", "#" + role);
+		}
+	}
+
+	tabs.forEach(function (tab, index) {
+		tab.addEventListener("click", function (event) {
+			event.preventDefault();
+
+			var role = tab.getAttribute("data-lb-role");
+			activate(role, true);
+
+			var panel = root.querySelector('[data-lb-role-panel="' + role + '"]');
+			if (panel) {
+				var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+				panel.scrollIntoView({
+					behavior: reduceMotion ? "auto" : "smooth",
+					block: "start"
+				});
+			}
+		});
+
+		tab.addEventListener("keydown", function (event) {
+			var next = null;
+
+			if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+				next = (index + 1) % tabs.length;
+			} else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+				next = (index - 1 + tabs.length) % tabs.length;
+			} else if (event.key === "Home") {
+				next = 0;
+			} else if (event.key === "End") {
+				next = tabs.length - 1;
+			}
+
+			if (next !== null) {
+				event.preventDefault();
+				tabs[next].focus();
+				activate(tabs[next].getAttribute("data-lb-role"), true);
+			}
+		});
+	});
+
+	window.addEventListener("hashchange", function () {
+		var role = roleFromHash();
+		if (roles.indexOf(role) !== -1) { activate(role, false); }
+	});
+
+	activate(roleFromHash(), false);
+})();
+</script>

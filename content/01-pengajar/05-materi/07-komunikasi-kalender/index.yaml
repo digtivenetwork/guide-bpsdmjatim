@@ -1,0 +1,19 @@
+meta:
+  pageid: "fe3de4d9bb39fd51"
+  navtitle: "Komunikasi dan kalender"
+  title: "Komunikasi dan kalender"
+  description: "Memakai pesan, pengumuman, dan kalender kursus untuk komunikasi pengajar."
+  walkthrough: true
+  heroeyebrow: "Komunikasi"
+  owner: admin
+  author: 'BPSDM Provinsi Jawa Timur'
+  modified: "2026-12-02"
+  created: "2026-12-02"
+  time: "05-00-00"
+  hide: false
+  noindex: false
+  contains: ""
+  template: ''
+  tags:
+    - "Panduan pengajar"
+    - "Komunikasi"

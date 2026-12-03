@@ -1,0 +1,19 @@
+language: en
+langattr: id
+title: LegendBos
+author: 'BPSDM Provinsi Jawa Timur'
+copyright: 'BPSDM Provinsi Jawa Timur'
+mailfrom: admin@legendbos.id
+mailfromname: admin
+convertwebp: true
+proxy: true
+trustedproxies: '127.0.0.1,::1'
+theme: legendbos
+themes:
+    legendbos:
+        landingpage: false
+        naviDepth: 4
+        layoutsize: large
+plugins:
+    demo:
+        active: false

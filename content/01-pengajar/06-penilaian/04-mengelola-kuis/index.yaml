@@ -1,0 +1,19 @@
+meta:
+  pageid: "f074c0c3543dbac9"
+  navtitle: "Mengelola kuis"
+  title: "Mengelola kuis"
+  description: "Melihat hasil kuis, menilai esai, regrade, analisis soal, dan ekspor nilai."
+  heroeyebrow: "Hasil kuis"
+  walkthrough: true
+  owner: admin
+  author: 'BPSDM Provinsi Jawa Timur'
+  modified: "2026-12-02"
+  created: "2026-12-02"
+  time: "05-00-00"
+  hide: false
+  noindex: false
+  contains: ""
+  template: ''
+  tags:
+    - "Panduan pengajar"
+    - "Kuis"

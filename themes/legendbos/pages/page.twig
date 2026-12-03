@@ -1,0 +1,116 @@
+{% import 'partials/icon.twig' as icons %}
+{% set meta = metatabs.meta|default({}) %}
+{% set crumbs = breadcrumb|default([]) %}
+{% set in_peserta = item.urlRelWoF is defined and item.urlRelWoF starts with '/peserta' %}
+{% set in_pengajar = item.urlRelWoF is defined and item.urlRelWoF starts with '/pengajar' %}
+{% set children = item.folderContent|default([]) %}
+{% set walkthrough = meta.walkthrough|default(false) %}
+
+<article class="lb-article{% if walkthrough %} lb-walkthrough{% endif %}">
+
+	<header class="lb-pagehead">
+		<nav class="lb-crumbs" aria-label="Breadcrumb">
+			{% if home %}
+				<span class="lb-pill lb-pill--current">Panduan Peserta</span>
+			{% else %}
+				<a class="lb-pill" href="{{ home_url }}">Beranda</a>
+				{% for crumb in crumbs %}
+					{% if loop.last %}
+						<span class="lb-pill lb-pill--current">{{ crumb.name }}</span>
+					{% else %}
+						<a class="lb-pill" href="{{ crumb.urlRel }}">{{ crumb.name }}</a>
+					{% endif %}
+				{% endfor %}
+			{% endif %}
+		</nav>
+
+		{% if meta.heroeyebrow %}
+			<p class="lb-kicker">{{ meta.heroeyebrow }}</p>
+		{% endif %}
+
+		<h1>{{ title }}</h1>
+
+		{% if meta.description %}
+			<p class="lb-deck">{{ meta.description }}</p>
+		{% endif %}
+
+		{% if meta.tags is defined and meta.tags %}
+			<div class="lb-tags">
+				{% if meta.tags is iterable %}
+					{% for tag in meta.tags %}
+						<span class="lb-pill lb-pill--ghost">{{ tag }}</span>
+					{% endfor %}
+				{% else %}
+					<span class="lb-pill lb-pill--ghost">{{ meta.tags }}</span>
+				{% endif %}
+			</div>
+		{% endif %}
+	</header>
+
+	<div class="lb-content">
+		{{ content|replace({'→': '<span class="lb-inline-arrow" role="img" aria-label="lalu"></span>'})|raw }}
+	</div>
+
+	{% if item.elementType == 'folder' and children|length > 0 %}
+		<section class="lb-section" aria-labelledby="lb-section-title">
+			<p class="lb-kicker">{% if item.urlRelWoF == '/peserta' %}Isi panduan{% else %}Bagian ini{% endif %}</p>
+			<h2 id="lb-section-title">{% if item.urlRelWoF == '/peserta' %}Pilih bagian yang ingin dibuka{% else %}Panduan di bagian ini{% endif %}</h2>
+
+			<div class="lb-cardlist">
+				{% for child in children %}
+					{% set childmeta = getPageMeta(settings, child).meta|default({}) %}
+					{% set desc = childmeta.description|default('')|striptags|trim %}
+					{% set subcount = child.folderContent|default([])|length %}
+					<a class="lb-indexcard" href="{{ child.urlRel }}">
+						<span class="lb-indexcard__num" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
+						<span class="lb-indexcard__body">
+							<span class="lb-indexcard__eyebrow">{{ childmeta.heroeyebrow|default('Panduan') }}</span>
+							<strong class="lb-indexcard__title">{{ child.name }}</strong>
+							{% if desc %}
+								<span class="lb-indexcard__desc">{{ desc|length > 155 ? desc|slice(0, 155) ~ '…' : desc }}</span>
+							{% endif %}
+						</span>
+						<span class="lb-indexcard__aside">
+							{% if subcount > 0 %}<span class="lb-indexcard__count">{{ subcount }} panduan</span>{% endif %}
+							{{ icons.lucide('arrow-right', 'lb-indexcard__arrow') }}
+						</span>
+					</a>
+				{% endfor %}
+			</div>
+		</section>
+	{% endif %}
+
+	{% if not home and (item.prevItem or item.nextItem) %}
+		<nav class="lb-pager" aria-label="Navigasi halaman">
+			{% if item.prevItem %}
+				<a class="lb-pager__prev" href="{{ item.prevItem.urlRel }}">
+					<span class="lb-pager__label">{{ icons.lucide('arrow-left', 'lb-pager__icon') }} Sebelumnya</span>
+					<strong>{{ item.prevItem.name }}</strong>
+				</a>
+			{% endif %}
+			{% if item.nextItem %}
+				<a class="lb-pager__next" href="{{ item.nextItem.urlRel }}">
+					<span class="lb-pager__body">
+						<span class="lb-pager__label">Selanjutnya</span>
+						<strong>{{ item.nextItem.name }}</strong>
+					</span>
+					<span class="lb-pager__arrow" aria-hidden="true">{{ icons.lucide('arrow-right') }}</span>
+				</a>
+			{% endif %}
+		</nav>
+	{% endif %}
+
+	<footer class="lb-pagefoot">
+		<span>LegendBos &middot; {% if in_peserta %}Panduan Peserta{% elseif in_pengajar %}Panduan Pengajar{% else %}Pusat Panduan{% endif %}</span>
+		<span>
+			{% if meta.modified %}
+				Diperbarui {{ meta.modified|date('d.m.Y') }}
+			{% elseif meta.created %}
+				Dibuat {{ meta.created|date('d.m.Y') }}
+			{% else %}
+				Edisi November 2026
+			{% endif %}
+		</span>
+	</footer>
+
+</article>

@@ -1,0 +1,19 @@
+meta:
+  pageid: "adc20cb705f18172"
+  navtitle: "Membuat kuis"
+  title: "Membuat kuis"
+  description: "Menyiapkan bank soal, membuat kuis, mengatur waktu, percobaan, dan review peserta."
+  heroeyebrow: "Kuis"
+  walkthrough: true
+  owner: admin
+  author: 'BPSDM Provinsi Jawa Timur'
+  modified: "2026-12-02"
+  created: "2026-12-02"
+  time: "05-00-00"
+  hide: false
+  noindex: false
+  contains: ""
+  template: ''
+  tags:
+    - "Panduan pengajar"
+    - "Kuis"

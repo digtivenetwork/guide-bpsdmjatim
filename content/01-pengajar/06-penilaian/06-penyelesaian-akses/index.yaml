@@ -1,0 +1,19 @@
+meta:
+  pageid: "21eeb79effea1f32"
+  navtitle: "Penyelesaian dan batasi akses"
+  title: "Penyelesaian dan batasi akses"
+  description: "Mengatur completion tracking dan restrict access agar materi terbuka berurutan."
+  walkthrough: true
+  heroeyebrow: "Alur belajar"
+  owner: admin
+  author: 'BPSDM Provinsi Jawa Timur'
+  modified: "2026-12-02"
+  created: "2026-12-02"
+  time: "05-00-00"
+  hide: false
+  noindex: false
+  contains: ""
+  template: ''
+  tags:
+    - "Panduan pengajar"
+    - "Completion"

@@ -1,0 +1,38 @@
+name: 'LegendBos Panduan'
+version: '1.0.0'
+description: 'Tema panduan peserta dan pengajar LegendBos: navigasi pohon navy, aksen oranye, langkah bernomor, dan tata letak baca yang lapang.'
+author: 'BPSDM Provinsi Jawa Timur'
+homepage: 'https://legendbos.bpsdmjatim.web.id'
+license: MIT
+
+settings:
+  landingpage: false
+  naviDepth: 4
+  layoutsize: large
+  next: 'Selanjutnya'
+  previous: 'Sebelumnya'
+  nofoldernavi: false
+  collapseNav: false
+  chapnum: false
+
+forms:
+  fields:
+    fieldsetLayout:
+      type: fieldset
+      legend: 'Tata Letak Panduan'
+      fields:
+        landingpage:
+          type: checkbox
+          label: 'Landingpage'
+          checkboxlabel: 'Aktifkan landingpage bawaan Typemill'
+        naviDepth:
+          type: number
+          label: 'Kedalaman navigasi'
+          description: 'Kedalaman pohon panduan di sidebar.'
+        layoutsize:
+          type: select
+          label: 'Ukuran konten'
+          options:
+            standard: Standard
+            large: Large
+            full: Full Width

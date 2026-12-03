@@ -1,0 +1,19 @@
+meta:
+  pageid: "cc4fee0f728588bf"
+  navtitle: "Membuat tugas"
+  title: "Membuat tugas"
+  description: "Membuat penugasan dengan tenggat, jenis pengumpulan, rubrik, dan penyelesaian aktivitas."
+  heroeyebrow: "Tugas"
+  walkthrough: true
+  owner: admin
+  author: 'BPSDM Provinsi Jawa Timur'
+  modified: "2026-12-02"
+  created: "2026-12-02"
+  time: "05-00-00"
+  hide: false
+  noindex: false
+  contains: ""
+  template: ''
+  tags:
+    - "Panduan pengajar"
+    - "Tugas"
